@@ -29,7 +29,7 @@ public:
         return false;
     }
 
-    char respresentacion() const {
+    char representacion() const {
 
         if (tipo.empty()) return '-';
         return toupper(tipo[0]);

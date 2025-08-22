@@ -1,4 +1,6 @@
 #include "Carro.h"
+#include <vector>
+#include <iomanip>
 
 using namespace std;
 
@@ -65,6 +67,82 @@ void Triangulo_Pascal() {
 }
 
 void Estacionamiento() {
+    int tamanio_estacio;
+    cout << "Ingrese el tamanio del estacionamiento (mayor a 3): ";
+    cin >> tamanio_estacio;
+    if (tamanio_estacio<=3) {
+        cout << "tamanio invalido de estacionamiento";
+        return;
+    }
+
+    Carro*** estacionamiento = new Carro * *[tamanio_estacio];
+    for (int i = 0; i < tamanio_estacio; i++) {
+        estacionamiento[i] = new Carro * [tamanio_estacio];
+        for (int j = 0; j < tamanio_estacio; j++) {
+            estacionamiento[i][j] = nullptr;
+        }
+    }
+
+    vector<Carro*> carros_creados; 
+    srand(time(0));
+
+    string tipos[] = { "Sedan", "Eltronico", "Ford", "Tesla", "Deportivo" };
+    string colores[] = { "Amarillo", "Rojo", "Azul", "Purpura", "Blanco", "Negro" };
+
+    int numCarrosInicial = 5 + rand() % 11;
+    for (int i = 0; i < numCarrosInicial; i++) {
+        string tipo = tipos[rand() % 5];
+        string color = colores[rand() % 6];
+        float saldo = 10.0f + (rand() % 91);
+
+        Carro* nuevoCarro = new Carro(tipo, color, saldo);
+        nuevoCarro->setPagado(rand() % 2 == 0);
+
+        int x, y;
+        int intentos = 0;
+        do {
+            x = rand() % tamanio_estacio;
+            y = rand() % tamanio_estacio;
+            intentos++;
+            if (intentos > tamanio_estacio * tamanio_estacio * 2) break;
+        } while (estacionamiento[x][y] != nullptr);
+
+        if (estacionamiento[x][y] == nullptr) {
+            nuevoCarro->setPosicion(x, y);
+            estacionamiento[x][y] = nuevoCarro;
+            carros_creados.push_back(nuevoCarro);
+        }
+        else {
+            delete nuevoCarro; 
+        }
+    }
+    int opcion2;
+    do
+    {
+        cout << "\n---Estacionamiento---\n";
+        for (int i = 0; i < tamanio_estacio; i++) {
+            for (int j = 0; j < tamanio_estacio; j++) {
+                if (estacionamiento[i][j] == nullptr) {
+                    cout << setw(3) << "-";
+                }
+                else {
+                    cout << setw(3) << estacionamiento[i][j]->representacion();
+                }
+            }
+            cout << endl;
+        }
+
+        cout << "\n-----Opciones-----"<<endl;
+        cout << "1. Nuevo Carro" << endl;
+        cout << "2. Ingresar carro al estacionamiento" << endl;
+        cout << "3. Sacar carro del estacionamiento" << endl;
+        cout << "4. Ver carros creados sin ingresar" << endl;
+        cout << "5. Salir" << endl;
+        cout << "Selecciones una opcion: ";
+            cin >> opcion2;
+
+    } while (opcion2!=5);
+    
 
 }
 
