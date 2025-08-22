@@ -47,18 +47,61 @@ public:
         x = -1;
         y = -1;
     }
-    string getTipo() const { return tipo; }
-    string getColor() const { return color; }
-    float getSaldo() const { return saldo; }
-    bool getPagado() const { return pagado; }
-    int getX() const { return x; }
-    int getY() const { return y; }
+    string getTipo() const { 
+        
+        return tipo; 
+    }
+    string getColor() const {
+        
+        return color; 
+    
+    }
+    float getSaldo() const {
+        
+        return saldo; 
+    
+    }
+    bool getPagado() const {
+        
+        return pagado; 
+    
+    }
+    int getX() const { 
+        
+        return x; 
+    
+    }
+    int getY() const { 
+        
+        return y; 
+    
+    }
 
-    void setTipo(string t) { tipo = t; }
-    void setColor(string c) { color = c; }
-    void setSaldo(float s) { saldo = s; }
-    void setPagado(bool p) { pagado = p; }
-    void setPosicion(int posX, int posY) { x = posX; y = posY; }
+    void setTipo(string t) {
+        
+        tipo = t; 
+    
+    }
+    void setColor(string c) { 
+        
+        color = c; 
+    
+    }
+    void setSaldo(float s) {
+        
+        saldo = s; 
+    
+    }
+    void setPagado(bool p) { 
+        
+        pagado = p; 
+    
+    }
+    void setPosicion(int posX, int posY) {
+        
+        x = posX; y = posY;
+    
+    }
 
     void mostrarInfo() const {
         cout << tipo << " - Color: " << color << " - Saldo: " << saldo

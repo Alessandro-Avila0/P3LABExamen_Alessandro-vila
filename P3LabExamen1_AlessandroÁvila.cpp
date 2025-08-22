@@ -139,10 +139,157 @@ void Estacionamiento() {
         cout << "4. Ver carros creados sin ingresar" << endl;
         cout << "5. Salir" << endl;
         cout << "Selecciones una opcion: ";
-            cin >> opcion2;
+        cin >> opcion2;
+
+
+        switch (opcion2) {
+        case 1: {
+            string tipo, color;
+            float saldo;
+
+            cout << "Ingrese tipo de carro: ";
+            cin>>tipo;
+            cout << "Ingrese color del carro: ";
+            cin>>color;
+            cout << "Ingrese saldo del carro: ";
+            cin >> saldo;
+
+            Carro* nuevoCarro = new Carro(tipo, color, saldo);
+            carros_creados.push_back(nuevoCarro);
+            cout << "Carro creado y listo para ingresar.\n";
+            break;
+        }
+
+        case 2: {
+            vector<Carro*> carrosSinIngresar;
+
+            for (Carro* carro : carros_creados) {
+                if (carro->getX() == -1 && carro->getY() == -1) {
+                    carrosSinIngresar.push_back(carro);
+                }
+            }
+
+            if (carrosSinIngresar.empty()) {
+                cout << "No hay carros para ingresar.\n";
+                break;
+            }
+
+            cout << "\nCarros disponibles para ingresar:\n";
+            for (int i = 0; i < carrosSinIngresar.size(); i++) {
+                cout << i + 1 << ". ";
+                carrosSinIngresar[i]->mostrarInfo();
+                cout << endl;
+            }
+
+            int seleccion;
+            cout << "Seleccione el numero del carro para ingresar: \n";
+            cin >> seleccion;
+
+            if (seleccion < 1 || seleccion > carrosSinIngresar.size()) {
+                cout << "Seleccion invalida.\n";
+                break;
+            }
+
+            bool espacioEncontrado = false;
+            int posX = -1, posY = -1;
+
+            for (int i = 0; i < tamanio_estacio && !espacioEncontrado; i++) {
+                for (int j = 0; j < tamanio_estacio && !espacioEncontrado; j++) {
+                    if (estacionamiento[i][j] == nullptr) {
+                        posX = i;
+                        posY = j;
+                        espacioEncontrado = true;
+                    }
+                }
+            }
+
+            if (!espacioEncontrado) {
+                cout << "No hay espacio disponible en el estacionamiento.\n";
+                break;
+            }
+
+            carrosSinIngresar[seleccion - 1]->ingresarCarro(posX, posY);
+            estacionamiento[posX][posY] = carrosSinIngresar[seleccion - 1];
+            cout << "\nCarro ingresado en la posición (" << posX << ", " << posY << ")\n";
+            break;
+        }
+
+        case 3: {
+            
+            int fila, columna;
+            cout << "Ingrese fila del carro a sacar: ";
+            cin >> fila;
+            cout << "Ingrese columna del carro a sacar: ";
+            cin >> columna;
+
+            if (fila < 0 || fila >= tamanio_estacio || columna < 0 || columna >= tamanio_estacio) {
+                cout << "Posición inválida.\n";
+                break;
+            }
+            if (estacionamiento[fila][columna] == nullptr) {
+                cout << "No hay carro en esa posición.\n";
+                break;
+            }
+
+            Carro* carro = estacionamiento[fila][columna];
+            cout << "Carro encontrado: Tipo " << carro->getTipo()
+                << ", Color " << carro->getColor()
+                << ", Saldo: " << carro->getSaldo()
+                << ", Pago: " << (carro->getPagado() ? "Si" : "No") << endl;
+
+            if (!carro->getPagado()) {
+                char respuesta;
+                cout << "El carro debe pagar antes de salir.\n";
+                cout << "Desea pagar ahora? (s/n): ";
+                cin >> respuesta;
+
+                if (respuesta == 's' || respuesta == 'S') {
+                    if (carro->pagar()) {
+                        cout << "Pago realizado con exito.\n";
+                    }
+                    else {
+                        cout << "No se pudo realizar el pago. Saldo insuficiente.\n";
+                        break;
+                    }
+                }
+                else {
+                    cout << "El carro no puede salir sin pagar.\n";
+                    break;
+                }
+            }
+            carro->retirarCarro();
+            estacionamiento[fila][columna] = nullptr;
+            cout << "Carro retirado del estacionamiento";
+            break;
+        }
+
+        case 4:
+
+            vector<Carro*> carrosSinIngresar;
+
+            for (Carro* carro : carros_creados) {
+                if (carro->getX() == -1 && carro->getY() == -1) {
+                    carrosSinIngresar.push_back(carro);
+                }
+            }
+            if (carrosSinIngresar.empty()) {
+                cout << "No hay carros creados sin ingresar.\n";
+            }
+            else {
+                cout << "Carros creados sin ingresar:\n";
+                for (int i = 0; i < carrosSinIngresar.size(); i++) {
+                    cout << i + 1 << ". ";
+                    carrosSinIngresar[i]->mostrarInfo();
+                    cout << endl;
+                }
+            }
+
+            break;
+        }
+
 
     } while (opcion2!=5);
-    
+
 
 }
 
