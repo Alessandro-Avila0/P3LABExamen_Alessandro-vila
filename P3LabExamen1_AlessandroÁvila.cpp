@@ -64,6 +64,9 @@ void Triangulo_Pascal() {
     liberarMemoriaPascal(triangulo, filas);
 }
 
+void Estacionamiento() {
+
+}
 
 void menu() {
 
@@ -88,7 +91,7 @@ void menu() {
 
 				break;
 			case 2:
-
+                Estacionamiento();
 
 				break;
 			}
